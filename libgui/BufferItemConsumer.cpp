@@ -48,3 +48,15 @@ _ZN7android18BufferItemConsumer13releaseBufferERKNS_10BufferItemERKNS_2spINS_5Fe
     return _ZN7android18BufferItemConsumer13releaseBufferERKNS_10BufferItemERKNS_2spINS_5FenceEEENSt3__18optionalINS9_8functionIFvRKNS4_INS_13GraphicBufferEEEEEEEE(
             thisptr, item, releaseFence, std::nullopt);
 }
+
+// frameworks/native/libs/ui defines Rect::EMPTY_RECT as inline constexpr, so
+// libui.so does not export _ZN7android4Rect10EMPTY_RECTE for legacy prebuilts.
+__asm__(
+    ".section .rodata._ZN7android4Rect10EMPTY_RECTE,\"a\",%progbits\n"
+    ".globl _ZN7android4Rect10EMPTY_RECTE\n"
+    ".type _ZN7android4Rect10EMPTY_RECTE, %object\n"
+    ".p2align 2\n"
+    "_ZN7android4Rect10EMPTY_RECTE:\n"
+    ".word 0, 0, 0, 0\n"
+    ".size _ZN7android4Rect10EMPTY_RECTE, 16\n"
+    ".previous\n");
